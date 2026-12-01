@@ -1,4 +1,4 @@
-# StudyBoard - CS651 Project 2
+# StudyBoard - CS651 Project
 
 StudyBoard turns one photo of a whiteboard or handwritten page, plus the student's spoken explanation of it, into paired study notes and flashcards. Its tutor answers only from the student's saved material.
 
@@ -15,13 +15,13 @@ StudyBoard turns one photo of a whiteboard or handwritten page, plus the student
 5. `tutorAgent` answers typed questions. It calls the `getSessionNotes` tool, which reads only the signed-in user's session, and says when the material does not cover a question.
 6. Firestore stores everything under `users/{uid}/sessions/{sessionId}`, with `cards` and `questions` subcollections. The browser never reads Firestore directly.
 
-One Cloud Run service runs Express, which serves the Project 1 pages, the React app and the `/api` routes from the same origin.
+One Cloud Run service runs Express, which serves the pages, the React app and the `/api` routes from the same origin.
 
 ## Folders
 
 | Path | What it holds |
 | --- | --- |
-| `frontend/` | The Project 1 pages (Home, About, Contact, Sign In), the Privacy page and the React app (`src/`), built with Vite |
+| `frontend/` | The React pages (Home, About, Contact, Sign In), the Privacy page and the React app (`src/`), built with Vite |
 | `frontend/src/services/` | Firebase setup, the API client, Google Photos permission, analytics and frontend logging |
 | `frontend/src/pages/`, `frontend/src/components/` | The dashboard, the session workspace and its Material, Notes and Study tabs |
 | `backend/` | The Express server (`server.js`), with its own `package.json` |
@@ -32,7 +32,6 @@ One Cloud Run service runs Express, which serves the Project 1 pages, the React 
 | `backend/scripts/` | Command-line checks of the direct Gemini calls and the agents |
 | `backend/tests/` | Unit tests (`node --test`) |
 | `docs/` | Proposal, report and slides PDFs; Phase 0 design notes from earlier in the project |
-| `DockerContainer/` | Project 1 Part 2 only (Docker on AWS), kept as history; Project 2 does not use it |
 
 ## Run it locally
 
@@ -83,10 +82,6 @@ gcloud run deploy studyboard --source . --region us-central1 \
 ```
 
 Cloud Run's Node.js buildpack runs the root `gcp-build` script and then `npm start`. `.gcloudignore` keeps `node_modules`, `.env` files, `docs/` and `DockerContainer/` out of the upload.
-
-## Project 1
-
-Project 1 ran on AWS (EC2 and S3) at studyboard.tech, which is now offline. Its wiki pages remain in this wiki, its video is https://youtu.be/u4GmtcjTVLQ, and its answers to Special Issues 1 and 2 are in [docs/Special-Issues.pdf](docs/Special-Issues.pdf). Project 2 serves the same pages from Cloud Run.
 
 ## AI use
 
